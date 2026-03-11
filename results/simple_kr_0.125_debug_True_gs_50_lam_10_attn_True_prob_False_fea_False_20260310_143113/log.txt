@@ -1,0 +1,26 @@
+2026-03-10 14:31:18,206 INFO {'module_type': 'simple', 'debug': True, 'device': device(type='cuda'), 'load_pretrained_flag': False, 'model_old_path': '', 'train_flag': True, 'test_flag': False, 'attn_flag': True, 'dis_prob_mask_flag': False, 'search_dist': 50, 'beta': 15, 'tandem_fea_flag': False, 'pro_features_flag': False, 'online_features_flag': False, 'rid_fea_dim': 8, 'pro_input_dim': 30, 'pro_output_dim': 8, 'poi_num': 5, 'online_dim': 10, 'poi_type': 'company,food,shopping,viewpoint,house', 'min_lat': 36.6456, 'min_lng': 116.9854, 'max_lat': 36.6858, 'max_lng': 117.0692, 'keep_ratio': 0.125, 'grid_size': 50, 'time_span': 15, 'win_size': 25, 'ds_type': 'random', 'split_flag': True, 'shuffle': True, 'hid_dim': 512, 'id_emb_dim': 128, 'dropout': 0.5, 'id_size': 2572, 'lambda1': 10, 'n_epochs': 10, 'batch_size': 128, 'learning_rate': 0.001, 'tf_ratio': 0.5, 'clip': 1, 'log_step': 1, 'max_xid': 90, 'max_yid': 144}
+2026-03-10 14:31:20,315 INFO Finish data preparing.
+2026-03-10 14:31:20,315 INFO training dataset shape: 14
+2026-03-10 14:31:20,315 INFO validation dataset shape: 4
+2026-03-10 14:31:20,315 INFO test dataset shape: 1
+2026-03-10 14:31:24,366 INFO modelSeq2SeqMulti(
+  (encoder): Encoder(
+    (rnn): GRU(3, 512)
+    (dropout): Dropout(p=0.5, inplace=False)
+  )
+  (decoder): DecoderMulti(
+    (emb_id): Embedding(2572, 128)
+    (tandem_fc): Sequential(
+      (0): Linear(in_features=640, out_features=512, bias=True)
+      (1): ReLU()
+    )
+    (attn): Attention(
+      (attn): Linear(in_features=1024, out_features=512, bias=True)
+      (v): Linear(in_features=512, out_features=1, bias=False)
+    )
+    (rnn): GRU(641, 512)
+    (fc_id_out): Linear(in_features=512, out_features=2572, bias=True)
+    (fc_rate_out): Linear(in_features=512, out_features=1, bias=True)
+    (dropout): Dropout(p=0.5, inplace=False)
+  )
+)

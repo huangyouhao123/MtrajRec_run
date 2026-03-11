@@ -1,0 +1,66 @@
+2026-03-08 10:23:40,775 INFO {'module_type': 'simple', 'debug': True, 'device': device(type='cuda'), 'load_pretrained_flag': False, 'model_old_path': '', 'train_flag': True, 'test_flag': False, 'attn_flag': True, 'dis_prob_mask_flag': False, 'search_dist': 50, 'beta': 15, 'tandem_fea_flag': False, 'pro_features_flag': False, 'online_features_flag': False, 'rid_fea_dim': 8, 'pro_input_dim': 30, 'pro_output_dim': 8, 'poi_num': 5, 'online_dim': 10, 'poi_type': 'company,food,shopping,viewpoint,house', 'min_lat': 36.6456, 'min_lng': 116.9854, 'max_lat': 36.6858, 'max_lng': 117.0692, 'keep_ratio': 0.125, 'grid_size': 50, 'time_span': 15, 'win_size': 25, 'ds_type': 'random', 'split_flag': True, 'shuffle': True, 'hid_dim': 512, 'id_emb_dim': 128, 'dropout': 0.5, 'id_size': 2572, 'lambda1': 10, 'n_epochs': 10, 'batch_size': 128, 'learning_rate': 0.001, 'tf_ratio': 0.5, 'clip': 1, 'log_step': 1, 'max_xid': 90, 'max_yid': 144}
+2026-03-08 10:23:41,606 INFO Finish data preparing.
+2026-03-08 10:23:41,606 INFO training dataset shape: 14
+2026-03-08 10:23:41,606 INFO validation dataset shape: 4
+2026-03-08 10:23:41,606 INFO test dataset shape: 1
+2026-03-08 10:23:45,371 INFO modelSeq2SeqMulti(
+  (encoder): Encoder(
+    (rnn): GRU(3, 512)
+    (dropout): Dropout(p=0.5, inplace=False)
+  )
+  (decoder): DecoderMulti(
+    (emb_id): Embedding(2572, 128)
+    (tandem_fc): Sequential(
+      (0): Linear(in_features=640, out_features=512, bias=True)
+      (1): ReLU()
+    )
+    (attn): Attention(
+      (attn): Linear(in_features=1024, out_features=512, bias=True)
+      (v): Linear(in_features=512, out_features=1, bias=False)
+    )
+    (rnn): GRU(641, 512)
+    (fc_id_out): Linear(in_features=512, out_features=2572, bias=True)
+    (fc_rate_out): Linear(in_features=512, out_features=1, bias=True)
+    (dropout): Dropout(p=0.5, inplace=False)
+  )
+)
+2026-03-08 10:23:54,836 INFO Epoch: 1 Time: 0m9s
+2026-03-08 10:23:54,851 INFO log_vars:[tensor([1.], device='cuda:0', grad_fn=<PowBackward0>), tensor([1.], device='cuda:0', grad_fn=<PowBackward0>)]
+2026-03-08 10:23:54,851 INFO 	Train Loss:4.647457122802734	Train RID Acc1:0.0	Train RID Recall:0.013333333333333334	Train RID Precision:0.007874015748031496	Train Rate Loss:0.5589098334312439	Train RID Loss:4.088547229766846
+2026-03-08 10:23:54,851 INFO 	Valid Loss:5.560624837875366	Valid RID Acc1:0.06315789473684211	Valid RID Recall:0.022727272727272728	Valid RID Precision:0.045454545454545456	Valid Distance MAE Loss:2627.3120001524912	Valid Distance RMSE Loss:2978.275497060115	Valid Distance RN MAE Loss:4025.281022242496	Valid Distance RN RMSE Loss:4499.6307904080395	Valid Rate Loss:0.6191346645355225	Valid RID Loss:4.941490173339844
+2026-03-08 10:24:02,180 INFO Epoch: 2 Time: 0m7s
+2026-03-08 10:24:02,182 INFO log_vars:[tensor([1.], device='cuda:0', grad_fn=<PowBackward0>), tensor([1.], device='cuda:0', grad_fn=<PowBackward0>)]
+2026-03-08 10:24:02,182 INFO 	Train Loss:4.457927227020264	Train RID Acc1:0.06734006734006734	Train RID Recall:0.08	Train RID Precision:0.06217616580310881	Train Rate Loss:0.550050675868988	Train RID Loss:3.90787672996521
+2026-03-08 10:24:02,182 INFO 	Valid Loss:5.441343247890472	Valid RID Acc1:0.06315789473684211	Valid RID Recall:0.022727272727272728	Valid RID Precision:0.1111111111111111	Valid Distance MAE Loss:2675.7932184112287	Valid Distance RMSE Loss:2867.156135551961	Valid Distance RN MAE Loss:4367.902387117085	Valid Distance RN RMSE Loss:4765.620666485693	Valid Rate Loss:0.6575149893760681	Valid RID Loss:4.783828258514404
+2026-03-08 10:24:09,889 INFO Epoch: 3 Time: 0m7s
+2026-03-08 10:24:09,890 INFO log_vars:[tensor([1.], device='cuda:0', grad_fn=<PowBackward0>), tensor([1.], device='cuda:0', grad_fn=<PowBackward0>)]
+2026-03-08 10:24:09,891 INFO 	Train Loss:4.020373344421387	Train RID Acc1:0.07407407407407407	Train RID Recall:0.04666666666666667	Train RID Precision:0.1891891891891892	Train Rate Loss:0.5752003788948059	Train RID Loss:3.4451730251312256
+2026-03-08 10:24:09,891 INFO 	Valid Loss:5.634037494659424	Valid RID Acc1:0.06315789473684211	Valid RID Recall:0.022727272727272728	Valid RID Precision:0.1111111111111111	Valid Distance MAE Loss:2727.3421810898462	Valid Distance RMSE Loss:2901.3912968441127	Valid Distance RN MAE Loss:4180.535338070518	Valid Distance RN RMSE Loss:4529.234997773069	Valid Rate Loss:0.9120683670043945	Valid RID Loss:4.721969127655029
+2026-03-08 10:24:17,230 INFO Epoch: 4 Time: 0m7s
+2026-03-08 10:24:17,231 INFO log_vars:[tensor([1.], device='cuda:0', grad_fn=<PowBackward0>), tensor([1.], device='cuda:0', grad_fn=<PowBackward0>)]
+2026-03-08 10:24:17,231 INFO 	Train Loss:3.840808868408203	Train RID Acc1:0.06397306397306397	Train RID Recall:0.04666666666666667	Train RID Precision:0.21875	Train Rate Loss:0.7739449143409729	Train RID Loss:3.066864013671875
+2026-03-08 10:24:17,231 INFO 	Valid Loss:5.368427097797394	Valid RID Acc1:0.06315789473684211	Valid RID Recall:0.022727272727272728	Valid RID Precision:0.1	Valid Distance MAE Loss:2647.35546300092	Valid Distance RMSE Loss:2825.9288956301316	Valid Distance RN MAE Loss:4247.846920294511	Valid Distance RN RMSE Loss:4639.355878074849	Valid Rate Loss:0.6201475262641907	Valid RID Loss:4.748279571533203
+2026-03-08 10:24:24,857 INFO Epoch: 5 Time: 0m7s
+2026-03-08 10:24:24,859 INFO log_vars:[tensor([1.], device='cuda:0', grad_fn=<PowBackward0>), tensor([1.], device='cuda:0', grad_fn=<PowBackward0>)]
+2026-03-08 10:24:24,859 INFO 	Train Loss:3.2971348762512207	Train RID Acc1:0.06734006734006734	Train RID Recall:0.04666666666666667	Train RID Precision:0.21212121212121213	Train Rate Loss:0.5471999049186707	Train RID Loss:2.7499349117279053
+2026-03-08 10:24:24,859 INFO 	Valid Loss:5.789973139762878	Valid RID Acc1:0.06315789473684211	Valid RID Recall:0.022727272727272728	Valid RID Precision:0.09090909090909091	Valid Distance MAE Loss:2565.9000759891796	Valid Distance RMSE Loss:2723.324125108496	Valid Distance RN MAE Loss:4211.229192472759	Valid Distance RN RMSE Loss:4610.521643674369	Valid Rate Loss:0.9341429471969604	Valid RID Loss:4.855830192565918
+2026-03-08 10:24:32,963 INFO Epoch: 6 Time: 0m8s
+2026-03-08 10:24:32,966 INFO log_vars:[tensor([1.], device='cuda:0', grad_fn=<PowBackward0>), tensor([1.], device='cuda:0', grad_fn=<PowBackward0>)]
+2026-03-08 10:24:32,966 INFO 	Train Loss:3.284759521484375	Train RID Acc1:0.06397306397306397	Train RID Recall:0.04	Train RID Precision:0.16666666666666666	Train Rate Loss:0.7891963720321655	Train RID Loss:2.49556303024292
+2026-03-08 10:24:32,966 INFO 	Valid Loss:5.8320470452308655	Valid RID Acc1:0.06315789473684211	Valid RID Recall:0.022727272727272728	Valid RID Precision:0.09090909090909091	Valid Distance MAE Loss:2618.988450885214	Valid Distance RMSE Loss:2770.69039658961	Valid Distance RN MAE Loss:4298.275040154708	Valid Distance RN RMSE Loss:4652.703152275562	Valid Rate Loss:0.797058641910553	Valid RID Loss:5.0349884033203125
+2026-03-08 10:24:41,624 INFO Epoch: 7 Time: 0m8s
+2026-03-08 10:24:41,629 INFO log_vars:[tensor([1.], device='cuda:0', grad_fn=<PowBackward0>), tensor([1.], device='cuda:0', grad_fn=<PowBackward0>)]
+2026-03-08 10:24:41,629 INFO 	Train Loss:3.010120391845703	Train RID Acc1:0.09090909090909091	Train RID Recall:0.05333333333333334	Train RID Precision:0.20512820512820512	Train Rate Loss:0.7116686105728149	Train RID Loss:2.2984519004821777
+2026-03-08 10:24:41,629 INFO 	Valid Loss:5.937769711017609	Valid RID Acc1:0.031578947368421054	Valid RID Recall:0.022727272727272728	Valid RID Precision:0.09090909090909091	Valid Distance MAE Loss:2642.758939222265	Valid Distance RMSE Loss:2814.4039414425097	Valid Distance RN MAE Loss:4502.275112433183	Valid Distance RN RMSE Loss:4740.955058181707	Valid Rate Loss:0.6701319813728333	Valid RID Loss:5.267637729644775
+2026-03-08 10:24:50,562 INFO Epoch: 8 Time: 0m8s
+2026-03-08 10:24:50,565 INFO log_vars:[tensor([1.], device='cuda:0', grad_fn=<PowBackward0>), tensor([1.], device='cuda:0', grad_fn=<PowBackward0>)]
+2026-03-08 10:24:50,565 INFO 	Train Loss:2.7274985313415527	Train RID Acc1:0.1111111111111111	Train RID Recall:0.09333333333333334	Train RID Precision:0.2413793103448276	Train Rate Loss:0.5827139616012573	Train RID Loss:2.144784450531006
+2026-03-08 10:24:50,565 INFO 	Valid Loss:6.174916982650757	Valid RID Acc1:0.0	Valid RID Recall:0.0	Valid RID Precision:0.0	Valid Distance MAE Loss:2797.7201917506577	Valid Distance RMSE Loss:2899.245504156741	Valid Distance RN MAE Loss:4272.127248663652	Valid Distance RN RMSE Loss:4495.7971073511935	Valid Rate Loss:0.6763098239898682	Valid RID Loss:5.498607158660889
+2026-03-08 10:24:58,549 INFO Epoch: 9 Time: 0m7s
+2026-03-08 10:24:58,552 INFO log_vars:[tensor([1.], device='cuda:0', grad_fn=<PowBackward0>), tensor([1.], device='cuda:0', grad_fn=<PowBackward0>)]
+2026-03-08 10:24:58,552 INFO 	Train Loss:2.659905433654785	Train RID Acc1:0.12794612794612795	Train RID Recall:0.08666666666666667	Train RID Precision:0.3023255813953488	Train Rate Loss:0.6181382536888123	Train RID Loss:2.041767120361328
+2026-03-08 10:24:58,552 INFO 	Valid Loss:6.325968265533447	Valid RID Acc1:0.0	Valid RID Recall:0.0	Valid RID Precision:0.0	Valid Distance MAE Loss:2986.1590280575156	Valid Distance RMSE Loss:3153.256637970422	Valid Distance RN MAE Loss:4635.16371170847	Valid Distance RN RMSE Loss:4845.993940502787	Valid Rate Loss:0.5974655151367188	Valid RID Loss:5.7285027503967285
+2026-03-08 10:25:06,333 INFO Epoch: 10 Time: 0m7s
+2026-03-08 10:25:06,336 INFO log_vars:[tensor([1.], device='cuda:0', grad_fn=<PowBackward0>), tensor([1.], device='cuda:0', grad_fn=<PowBackward0>)]
+2026-03-08 10:25:06,336 INFO 	Train Loss:2.4757401943206787	Train RID Acc1:0.15488215488215487	Train RID Recall:0.11333333333333333	Train RID Precision:0.3269230769230769	Train Rate Loss:0.5556606650352478	Train RID Loss:1.9200795888900757
+2026-03-08 10:25:06,336 INFO 	Valid Loss:6.513943195343018	Valid RID Acc1:0.010526315789473684	Valid RID Recall:0.022727272727272728	Valid RID Precision:0.0625	Valid Distance MAE Loss:3519.410852648604	Valid Distance RMSE Loss:3736.6347192401972	Valid Distance RN MAE Loss:5301.4836824115955	Valid Distance RN RMSE Loss:5668.104797981264	Valid Rate Loss:0.6153163909912109	Valid RID Loss:5.898626804351807
